@@ -1,0 +1,2 @@
+# namoz-vaqti
+Sajda
