@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namoz vaqti</title>
+<meta name="claude:search" content="O'zbekiston va Qirg'iziston shaharlari uchun namoz vaqtlari: keyingi namozgacha sanoq, oylik taqvim, qibla kompasi, shisha toshli ovozli tasbeh va qazo hisobi. Prayer times web app in Uzbek with countdown, live qibla compass and a glass-bead tasbih with sound. Liquid glass panels over a sky that changes through the day, with gold Arabic calligraphy of the name Muhammad Yusuf above turquoise domes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--a:#07697a;--b:#1d8c98;--bg:#07414c;--ink:#fff;--mute:#d5ecec;--soft:#ffffff24;--line:#ffffff30;--teal:#fff;--on:#07414c;--red:#ff7088;--gold:#ffe2a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--b);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:112px;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h2{font-size:28px;line-height:1.1;margin-bottom:8px}h3{font-size:18px;margin:32px 0 10px}
+button,select{font:inherit;color:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{width:100%;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:#03303c66}
+.w{max-width:980px;margin:auto;padding-inline:max(16px,4vw)}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60vmax 50vmax at 95% 75%,#ff8fa04d,transparent 70%),radial-gradient(60vmax 55vmax at 0 45%,#6ff5e64d,transparent 70%),linear-gradient(var(--a),var(--b))}
+#bg svg{position:absolute;inset:0;width:100%;height:100%}.ar{font-family:Amiri,"Geeza Pro","Noto Naskh Arabic",serif;font-weight:700;direction:rtl}
+.glass,nav div,.top select,#tap,.sq,.pill{background:linear-gradient(135deg,#ffffff38,#ffffff0d 45%,#ffffff1f),#03303c59;box-shadow:inset 1.5px 1.5px 1px #ffffff99,inset -1px -1px 1px #ffffff4d,inset 0 0 20px #ffffff1a,0 12px 32px #00232e40}
+.glass,nav div{-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+main .glass{border-radius:30px;padding:22px clamp(12px,3vw,28px) 26px}#taqvim.glass{padding-inline:6px}#taqvim .row{padding-inline:10px}
+#hero .w{padding-top:20px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start}
+.top b{font-size:18px}.top select{width:auto;max-width:200px;border:0;border-radius:22px;padding:0 16px}option,optgroup{color:#fff;background:#07414c}
+#dates{margin-top:18px}#next{font-size:20px;margin-top:14px;font-weight:500}
+#count{font-size:clamp(52px,14vw,84px);font-weight:700;line-height:1.05}
+#hero svg{display:block;width:100%;height:clamp(330px,46vw,480px)}
+main.w{padding:18px max(10px,4vw) 30px}section[hidden]{display:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sq{flex:none;width:44px;border:0;border-radius:50%;transition:transform .15s;font-size:22px;line-height:1}
+.pill{border:0;border-radius:22px;padding:0 14px;font-size:15px;font-weight:600;transition:transform .15s}.sq:active,.pill:active{transform:scale(.93)}
+#list{list-style:none;margin:14px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;min-height:64px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:19px}
+#list li.on{background:var(--teal);color:var(--on);border-radius:32px;border-color:transparent;box-shadow:0 8px 24px #00232e55}
+#list time{font-size:24px;font-weight:600}
+.ck{width:44px;height:44px;border:0;background:none;padding:8px}.ck i{display:grid;place-items:center;width:28px;height:28px;border:2px solid currentColor;border-radius:50%}
+.ck svg{width:16px;display:none}.ck[aria-pressed=true] i{background:var(--red);border-color:var(--red)}.ck[aria-pressed=true] svg{display:block;stroke:var(--on)}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+#week div>span{display:block;height:70px;background:var(--soft);border-radius:16px;position:relative;overflow:hidden}
+#week span i{position:absolute;inset:auto 0 0;background:var(--teal)}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:9px 2px;text-align:center;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mute)}td:first-child{font-weight:700}tr.on{background:var(--teal);color:var(--on)}tr.fri td:first-child{color:var(--red)}tr.on.fri td:first-child{color:inherit}
+@media(max-width:600px){table{font-size:13px}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:center}
+#dial{width:100%;max-width:380px;margin:auto;display:block}.big{font-size:44px;font-weight:700;line-height:1.1}
+.mute{color:var(--mute);font-size:15px}
+.girih{height:26px;background:#07616dcc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26'%3E%3Cg fill='none' stroke='%23f3dcb4' stroke-width='1.500'%3E%3Cpath d='M18 5h16v16H18z'/%3E%3Cpath d='M26 1.700 37.300 13 26 24.300 14.700 13z'/%3E%3Cpath d='M0 13h14.700M37.300 13H52'/%3E%3C/g%3E%3Ccircle cx='26' cy='13' r='3.500' fill='%23ff8093'/%3E%3C/svg%3E") center/52px 26px}
+#tap{position:relative;display:block;width:100%;max-width:560px;height:clamp(330px,52vh,440px);margin:14px auto;padding:0;border:0;border-radius:44px;color:#fff;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#tap canvas{position:absolute;inset:0;width:100%;height:100%}#tap>span{position:absolute;inset:31% 20% auto;transform:translateY(-50%);display:block}
+#tap b{display:block;font-size:84px;line-height:1.05;text-shadow:0 4px 18px #00232e80}#zikr{font-size:21px;font-weight:600;display:block}#of{font-size:17px}
+#mats{display:flex;justify-content:center;gap:10px;margin:14px 0}#mats button{width:44px;border:3px solid transparent;border-radius:50%;padding:0;background-origin:border-box!important;box-shadow:0 4px 12px #00232e66}#mats button[aria-pressed=true]{border-color:#fff}
+#hero.sm .w{padding-block:12px}#hero.sm #dates{display:none}#hero.sm #next{display:inline;font-size:16px;margin:0 10px 0 0}#hero.sm #count{display:inline;font-size:26px}#hero.sm .top{margin-bottom:8px}#dial.ok .face{fill:var(--teal)}#dial.ok text{fill:var(--on)}#cmsg{margin-top:12px;min-height:3em}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.set label{display:block;font-weight:500}.set select{margin-top:4px}
+.cnt{border-bottom:1px solid var(--line);padding:6px 0}.cnt div{display:flex;align-items:center;gap:8px}.cnt output{width:52px;text-align:center;font-weight:600}
+nav{position:fixed;inset:auto 10px max(12px,env(safe-area-inset-bottom));z-index:5}
+nav div{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:520px;margin:auto;border-radius:36px;padding:5px;background-color:#03303c99}
+nav a{position:relative;display:grid;justify-items:center;gap:1px;padding:8px 0 9px;font-size:13px;color:#fff;text-decoration:none;border-radius:30px}nav svg{width:24px;height:24px}nav a[aria-current]{color:var(--on);font-weight:700}
+nav div>i{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/5);border-radius:30px;background:linear-gradient(#fff,#d9f7f5);box-shadow:inset 0 -3px 8px #1b9fa866,0 4px 14px #00232e66;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+nav svg,.ck svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="bg" aria-hidden="true"><svg><defs><pattern id="pt" width="420" height="380" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><g class="ar" fill="#ffe2a0" fill-opacity=".13" text-anchor="middle"><text x="210" y="165" font-size="96">مُحَمَّد يُوسُف</text><text x="0" y="350" font-size="96">مُحَمَّد يُوسُف</text><text x="420" y="350" font-size="96">مُحَمَّد يُوسُف</text></g></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg></div>
+<header id="hero"><div class="w"><div class="top"><b>Namoz vaqti</b><select id="city" aria-label="Shahar"></select></div>
+<p id="dates"></p><p id="next"></p><h1 id="count">00:00:00</h1></div>
+<svg viewBox="0 -200 1200 490" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Muhammad Yusuf ismi arab yozuvida, masjid gumbazlari ustida">
+<defs><linearGradient id="au" x2=".3" y2="1"><stop stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd98a"/><stop offset="1" stop-color="#e79f45"/></linearGradient><linearGradient id="d" x1="0" x2="1"><stop stop-color="#5fd6cf"/><stop offset=".5" stop-color="#1b9fa8"/><stop offset="1" stop-color="#0b5a6e"/></linearGradient>
+<linearGradient id="m" x1="0" x2="1"><stop stop-color="#f3dcb4"/><stop offset="1" stop-color="#a87f5c"/></linearGradient>
+<g id="min"><path d="M-11 290 L-7 82 H7 L11 290Z" fill="url(#m)"/><path d="M-12 82 L-9 70 H9 L12 82Z" fill="#8a6245"/><path d="M-7 70 Q-7 54 0 50 Q7 54 7 70Z" fill="url(#d)"/><path d="M-9 130H9M-9.600 180H9.600M-10 230H10" stroke="#128793" stroke-width="8"/></g>
+<g id="dome"><rect x="-44" y="-34" width="88" height="40" fill="url(#m)"/><path d="M-44-22H44" stroke="#128793" stroke-width="9"/><path d="M-46-34C-66-88-22-112 0-140C22-112 66-88 46-34Z" fill="url(#d)"/><path d="M-22-34C-34-86-10-112 0-138M22-34C34-86 10-112 0-138M0-34V-138" stroke="#fff5" fill="none" stroke-width="2"/><path d="M0-140V-160" stroke="#f3dcb4" stroke-width="3"/></g></defs>
+<g id="stars" fill="#fff"></g><g id="sun"></g>
+<g id="ism" class="ar" text-anchor="middle" font-size="122"><text x="603" y="-33" fill="#00232e" opacity=".45">مُحَمَّد يُوسُف</text><text x="600" y="-39" fill="url(#au)">مُحَمَّد يُوسُف</text></g>
+<g id="tog" style="display:none"><path d="M0 290V190L120 90 210 165 330 40 430 150 520 85 640 175 790 35 900 150 1010 80 1200 200V290Z" fill="#3f7f95"/><path d="M330 40 430 150 385 128 350 150 322 112 285 138 262 118ZM790 35 900 150 850 122 820 150 785 108 750 140 705 128ZM120 90 210 165 150 140 118 158 72 130ZM1010 80 1120 148 1060 130 1015 150 960 116ZM520 85 600 145 545 128 515 140 462 126Z" fill="#fff"/><path d="M330 40 430 150 385 128 350 150ZM790 35 900 150 850 122 820 150ZM1010 80 1120 148 1060 130 1015 150Z" fill="#bcd9e2"/></g>
+<g opacity=".35" fill="#06373f"><path d="M0 290V232H90V205Q130 160 170 205V232H330V210Q360 176 390 210V232H810V208Q845 170 880 208V232H1010V200Q1055 150 1100 200V232H1200V290Z"/></g>
+<use href="#dome" x="320" y="222"/><use href="#dome" x="880" y="222"/><path d="M230 290V214H970V290Z" fill="url(#m)"/>
+<use href="#dome" transform="translate(600 160) scale(.95)"/><use href="#min" x="455"/><use href="#min" x="745"/><use href="#min" x="215"/><use href="#min" x="985"/>
+<path d="M515 290V138H685V290Z" fill="url(#m)"/><path d="M525 148H675V290H525Z" fill="#128793"/><path d="M548 290V212Q552 182 600 162Q648 182 652 212V290Z" fill="#f3dcb4"/><path d="M558 290V216Q562 190 600 174Q638 190 642 216V290Z" fill="#0b3f4c"/><path d="M584 290V252Q600 230 616 252V290Z" fill="#ffd9a0"/>
+<g id="arches"></g><g id="yurt" style="display:none"><g id="y1"><path d="M-62 290V250H62V290Z" fill="#fbf4e6"/><path d="M20 290V250H62V290Z" fill="#dccdb2"/><path d="M-70 252Q-52 212-12 200H12Q52 212 70 252Z" fill="#fffaf0"/><path d="M12 200Q52 212 70 252H34Q30 218 4 200Z" fill="#e2d4ba"/><path d="M-15 201Q0 188 15 201Z" fill="#8a3a2a"/><path d="M-66 254H66" stroke="#c42847" stroke-width="7"/><path d="M-62 254H66" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><path d="M-14 290V256H14V290Z" fill="#c42847"/><path d="M0 262 7 273 0 284-7 273Z" fill="#f3dcb4"/></g></g></svg><div class="girih"></div></header>
+<main class="w">
+<section class="glass" id="bugun"><div class="row"><button class="sq" id="prev" aria-label="Oldingi kun">‹</button><h2 id="day" style="margin:0;font-size:22px;text-align:center"></h2><button class="sq" id="nxt" aria-label="Keyingi kun">›</button></div>
+<ul id="list"></ul><p class="mute" style="margin-top:12px">O'qigan namozingizni doirachani bosib belgilang.</p><h3>Oxirgi 7 kun</h3><div id="week"></div></section>
+<section class="glass" id="taqvim" hidden><div class="row"><button class="sq" id="mp" aria-label="Oldingi oy">‹</button><h2 id="mon" style="margin:0"></h2><button class="sq" id="mn" aria-label="Keyingi oy">›</button></div><table><thead><tr><th>Kun<th>Bomdod<th>Quyosh<th>Peshin<th>Asr<th>Shom<th>Xufton</tr></thead><tbody id="tb"></tbody></table></section>
+<section class="glass" id="qibla" hidden><div class="two"><svg id="dial" viewBox="0 0 320 320" role="img" aria-label="Qibla yo'nalishi"></svg><div><h2>Qibla</h2><p class="big" id="qd"></p><p id="qt"></p><button class="pill" id="cbtn" style="margin-top:16px">Kompasni yoqish</button><p id="cmsg" aria-live="polite">Telefonni stolga qoʻygandek yotqizib tuting.</p><h3>Quyosh bilan topish</h3><p id="qs"></p><p class="mute" style="margin-top:12px">Daraja haqiqiy shimoldan soat mili bo'yicha hisoblangan. Telefon kompasi bilan solishtirsangiz, uni metall buyumlardan uzoqroq tuting.</p></div></div></section>
+<section class="glass" id="tasbeh" hidden><div class="row"><h2 style="margin:0">Tasbeh</h2><button class="pill" id="snd" aria-pressed="true">Ovoz yoqilgan</button></div><select id="zs" aria-label="Zikr" style="margin-top:12px"></select><button id="tap" aria-label="Bitta tosh oʻtkazish"><canvas id="cv"></canvas><span><span id="zikr"></span><b id="n">0</b><span id="of"></span></span></button><p class="mute" style="text-align:center">Bosing yoki barmogʻingiz bilan suring, tosh ipdan oʻtadi.</p><div id="mats" role="group" aria-label="Tosh turi"></div><div class="row" style="justify-content:center"><button class="pill" id="undo">Bittasini qaytarish</button><button class="pill" id="zero">Noldan boshlash</button></div></section>
+<section class="glass" id="sozlama" hidden><h2>Sozlamalar</h2><div class="set" id="opts"></div><h3>Vaqtni daqiqaga moslash</h3><p class="mute">Mahalla masjidingiz jadvalidan farq qilsa, shu yerda to'g'rilang.</p><div id="adj"></div><h3>Qazo namozlar hisobi</h3><div id="qz"></div>
+<p class="mute" style="margin-top:24px">Vaqtlar quyosh holatiga qarab hisoblanadi va rasmiy jadvaldan bir necha daqiqa farq qilishi mumkin. Hijriy sana ham taxminiy. Belgilar va sozlamalar faqat shu brauzerda saqlanadi.</p></section>
+</main>
+<nav><div id="nav"></div></nav>
+<script>{
+const $=i=>document.getElementById(i),P=['Bomdod','Quyosh','Peshin','Asr','Shom','Xufton'],PR=[0,2,3,4,5];
+const M=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'],W=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+const H=['Muharram','Safar','Rabiul avval','Rabiul oxir','Jumadul avval','Jumadul oxir','Rajab','Shaʼbon','Ramazon','Shavvol','Zulqaʼda','Zulhijja'];
+const U='Asia/Tashkent',KG='Asia/Bishkek',C=[];
+// group|time zone|magnetic declination (approx.)|name lat lon;...
+`Oʻzbekiston|Asia/Tashkent|5.5|Toshkent 41.311 69.279;Andijon 40.783 72.344;Buxoro 39.768 64.421;Fargʻona 40.384 71.784;Guliston 40.49 68.784;Jizzax 40.116 67.842;Namangan 40.998 71.673;Navoiy 40.084 65.379;Nukus 42.46 59.617;Qarshi 38.861 65.785;Qoʻqon 40.529 70.943;Samarqand 39.654 66.96;Termiz 37.224 67.278;Urganch 41.55 60.633;Xiva 41.378 60.364;Olmaliq 40.845 69.598;Chirchiq 41.469 69.582;Zarafshon 41.574 64.206
+Qirgʻiziston: Bishkek va Chuy|Asia/Bishkek|5|Bishkek 42.875 74.57;Toʻqmoq 42.842 75.301;Qorabalta 42.814 73.848;Kant 42.891 74.851;Kemin 42.786 75.691
+Qirgʻiziston: Oʻsh viloyati|Asia/Bishkek|5|Oʻsh 40.528 72.798;Oʻzgan 40.77 73.301;Qorasuv 40.705 72.867;Nookat 40.266 72.618;Gulcha 40.316 73.443
+Qirgʻiziston: Jalolobod viloyati|Asia/Bishkek|5|Jalolobod 40.933 73;Bozorqoʻrgʻon 41.038 72.746;Toshkoʻmir 41.346 72.217;Toʻqtagʻul 41.874 72.942;Kerben 41.494 71.758
+Qirgʻiziston: Botken viloyati|Asia/Bishkek|5|Botken 40.063 70.819;Qizilqiya 40.257 72.128;Sulukta 39.937 69.567;Isfana 39.839 69.528
+Qirgʻiziston: Issiqkoʻl viloyati|Asia/Bishkek|5|Qoraqoʻl 42.491 78.394;Baliqchi 42.46 76.187;Choʻlponota 42.649 77.082;Bokonboyevo 42.117 77
+Qirgʻiziston: Norin viloyati|Asia/Bishkek|5|Norin 41.429 75.991;Qochqor 42.216 75.756;Otboshi 41.17 75.8
+Qirgʻiziston: Talas viloyati|Asia/Bishkek|5|Talas 42.523 72.243
+Boshqa|Asia/Riyadh|4|Makka 21.4225 39.8262;Madina 24.467 39.611
+Boshqa|Europe/Istanbul|6|Istanbul 41.008 28.978
+Boshqa|Europe/Moscow|12|Moskva 55.756 37.617;Sankt-Peterburg 59.939 30.316
+Boshqa|Asia/Seoul|-9|Seul 37.566 126.978
+Boshqa|Asia/Dubai|2.5|Dubay 25.205 55.271
+Boshqa|Asia/Almaty|5|Olmaota 43.238 76.946
+Boshqa|Asia/Dushanbe|4.5|Dushanbe 38.56 68.787`.split('\n').forEach(l=>{const[g,z,m,c]=l.split('|');c.split(';').forEach(x=>{const[n,a,o]=x.split(' ');C.push([n,+a,+o,z,g,+m])})});
+const Z=[['Subhanalloh',33],['Alhamdulillah',33],['Allohu akbar',33],['La ilaha illalloh',100],['Astagʻfirulloh',100],['Salovat',100]];
+let S={city:'Toshkent',ang:'auto',v:2,snd:1,mat:0,asr:2,hij:0,adj:[0,0,0,0,0,0],done:{},qz:[0,0,0,0,0,0],z:0,zn:0};
+try{S={...S,...JSON.parse(localStorage.namoz||'{}')};const o=JSON.parse(localStorage.namoz||'{}');if(!o.v&&S.ang==='15,15')S.ang='auto'}catch{}
+const save=()=>{try{localStorage.namoz=JSON.stringify(S)}catch{}};
+const city=()=>C.find(c=>c[0]===S.city)||C[0],p2=n=>String(n).padStart(2,'0'),mod=(a,b)=>((a%b)+b)%b,R=Math.PI/180;
+const sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R),tan=x=>Math.tan(x*R),key=d=>d.toISOString().slice(0,10),add=(d,n)=>new Date(+d+n*864e5);
+// Civil dates are held as UTC midnights; local() gives city wall time in the same form.
+const fm={},local=(t=Date.now())=>{const z=city()[3]||U,f=fm[z]||=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}),o={};f.formatToParts(t).forEach(x=>o[x.type]=+x.value);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)};
+const sun=ms=>{const D=ms/864e5-10957.5,g=357.529+.98560028*D,q=280.459+.98564736*D,L=q+1.915*sin(g)+.02*sin(2*g),e=23.439-3.6e-7*D;return{dec:Math.asin(sin(e)*sin(L))/R,eq:mod(q/15-Math.atan2(cos(e)*sin(L),cos(L))/R/15+12,24)-12}};
+const times=d=>{const[,la,lo]=city(),noonU=+d+12*36e5,off=(local(noonU)-noonU)/36e5,au=S.ang==='auto',tz=city()[3],uz=au&&tz===U,kg=au&&tz===KG;
+ // Regional presets: UZ fits the official Tashkent Ramadan 2026 table, KG fits muftiyat.kg for Bishkek, 24 Dec 2026.
+ const[fa,ia]=!au?S.ang.split(',').map(Number):kg?[18,15.9]:uz||/Almaty|Dushanbe/.test(tz)?[15,15]:[18,17],fix=uz?[-2.5,0,2,0,4,0]:kg?[-1,0,0,1,6,0]:[0,0,2,0,0,0];
+ const at=(h,ang,s)=>{let t=h;for(let i=0;i<3;i++){const u=sun(+d+(t-off)*36e5),n=12+off-lo/15-u.eq;if(ang==null){t=n;continue}const a=ang==='asr'?Math.atan(1/(S.asr+tan(Math.abs(la-u.dec))))/R:ang,x=(sin(a)-sin(la)*sin(u.dec))/(cos(la)*cos(u.dec));if(Math.abs(x)>1)return NaN;t=n+s*Math.acos(x)/R/15}return t};
+ const n=at(12),r=at(6,-.833,-1),m=at(18,-.833,1),night=24-(m-r);let f=at(5,-fa,-1),i=at(19,-ia,1);const lf=r-night*fa/60,li=m+night*ia/60;
+ if(la>48){if(!(f>lf))f=lf;if(!(i<li))i=li}
+ return[f,r,n,at(15,'asr',1),m,i].map((h,k)=>+d+(Math.round(h*60+fix[k])+S.adj[k])*6e4)};
+const hm=t=>{const d=new Date(t);return isNaN(d)?'—':p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())},today=()=>new Date(Math.floor(local()/864e5)*864e5);
+const hijri=d=>{try{const o={};new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(add(d,+S.hij)).forEach(x=>o[x.type]=parseInt(x.value));return`${o.day} ${H[o.month-1]} ${o.year}`}catch{return''}};
+const long=d=>`${d.getUTCDate()}-${M[d.getUTCMonth()].toLowerCase()}, ${W[d.getUTCDay()].toLowerCase()}`;
+let view=today(),mon=null,last='',shownDay=key(view);
+const tick='<i><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="3.500"/></svg></i>';
+const list=()=>{const k=key(view),t=times(view),now=local(),is=k===key(today()),cur=is?t.findLastIndex(x=>x<=now):-1,D=S.done[k]||[];$('day').textContent=is?'Bugun':long(view);
+ $('list').innerHTML=P.map((p,i)=>`<li class="${i===cur?'on':''}">${i===1?'<span></span>':`<button class="ck" data-i="${i}" aria-pressed="${D.includes(i)}" aria-label="${p} oʻqildi" ${t[i]>now?'disabled style="opacity:.35"':''}>${tick}</button>`}<span>${p}</span><time>${hm(t[i])}</time></li>`).join('');
+ $('week').innerHTML=[6,5,4,3,2,1,0].map(n=>{const d=add(today(),-n),c=(S.done[key(d)]||[]).length;return`<div><span><i style="height:${c*20}%"></i></span>${W[d.getUTCDay()].slice(0,2)}<br><b>${c}/5</b></div>`}).join('')};
+const cal=()=>{const y=mon.getUTCFullYear(),m=mon.getUTCMonth(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),k=key(today());$('mon').textContent=`${M[m]} ${y}`;let h='';for(let i=1;i<=n;i++){const d=new Date(Date.UTC(y,m,i));h+=`<tr class="${key(d)===k?'on ':''}${d.getUTCDay()===5?'fri':''}"><td>${i}</td>${times(d).map(t=>`<td>${hm(t)}</td>`).join('')}</tr>`}$('tb').innerHTML=h};
+const sunPos=()=>{const[,la,lo]=city(),n=Date.now(),u=sun(n),ha=mod((n/36e5)%24+lo/15+u.eq-12,24)*15,alt=Math.asin(sin(la)*sin(u.dec)+cos(la)*cos(u.dec)*cos(ha))/R;return{alt,az:mod(Math.atan2(-sin(ha)*cos(u.dec),sin(u.dec)*cos(la)-cos(u.dec)*cos(ha)*sin(la))/R,360)}};
+let QB=0,hd=null,on=false,was=false;
+const turn=()=>{if(hd==null)return;const g=$('rose');if(!g)return;g.setAttribute('transform',`rotate(${-hd} 160 160)`);const df=mod(QB-hd+180,360)-180,ok=Math.abs(df)<4&&city()[0]!=='Makka';$('dial').classList.toggle('ok',ok);$('cmsg').textContent=city()[0]==='Makka'?'Kaʼbaga yuzlaning.':ok?'Qibla shu tomonda.':`${Math.round(Math.abs(df))}° ${df>0?'oʻngga':'chapga'} buriling.`;if(ok&&!was){bell();navigator.vibrate?.(60)}was=ok};
+const ori=e=>{let h=e.webkitCompassHeading;if(!(h>=0)){if(e.type!=='deviceorientationabsolute'&&!e.absolute||e.alpha==null)return;h=360-e.alpha}
+ h=mod(h+(screen.orientation?.angle||0)+city()[5],360);const first=hd==null;hd=first?h:mod(hd+(mod(h-hd+180,360)-180)*.2,360);if(first){$('cbtn').hidden=true;qibla()}else turn()};
+let perm=null,pst=null;Promise.resolve(window.claude?.use?.('permissions')).then(async p=>{perm=p;pst=await p?.state?.('motion')}).catch(()=>{});
+const nocomp='Bu yerda kompas ishlamadi. Sahifani telefonda Chrome yoki Safari brauzerida oching. Hozircha pastdagi quyosh usulidan foydalaning.';
+const compass=async()=>{audio();const m=$('cmsg');try{const D=window.DeviceOrientationEvent;if(!D){m.textContent=nocomp;return}
+ if(perm&&pst!=='granted'){m.textContent='Harakat datchigiga ruxsat bering.';await perm.request(['motion']);pst=await perm.state?.('motion')}
+ if(D.requestPermission&&await D.requestPermission()!=='granted'){m.textContent='Kompasga ruxsat berilmadi. Tugmani qayta bosib, ruxsat bering.';return}
+ if(!on){on=true;addEventListener('deviceorientationabsolute',ori);addEventListener('deviceorientation',ori)}
+ m.textContent='Kompas qidirilmoqda.';setTimeout(()=>{if(hd==null)m.textContent=nocomp},2000)}catch{m.textContent=nocomp}};
+const qibla=()=>{const[nm,la,lo]=city(),dl=39.8262-lo,q=mod(Math.atan2(sin(dl),cos(la)*tan(21.4225)-sin(la)*cos(dl))/R,360),s=sunPos(),xy=(a,r)=>[160+r*sin(a),160-r*cos(a)];
+ const dirs=['shimol','shimoli-sharq','sharq','janubi-sharq','janub','janubi-gʻarb','gʻarb','shimoli-gʻarb'],mk=nm==='Makka';
+ $('qd').textContent=mk?'Makka':Math.round(q)+'°';$('qt').textContent=mk?'Kaʼbaga yuzlaning.':`${nm}dan ${dirs[Math.round(q/45)%8]} tomonga`;
+ const df=mod(q-s.az+180,360)-180;$('qs').textContent=mk?'':s.alt<2?'Hozir quyosh koʻrinmaydi. Kunduzi shu yerda qibla quyoshdan qaysi tomonda ekani chiqadi.':Math.abs(df)<4?'Hozir quyosh aynan qibla tomonda.':`Quyoshga yuzlaning, soʻng ${Math.round(Math.abs(df))}° ${df>0?'oʻngga':'chapga'} buriling.`;
+ QB=q;let h='<circle class="face" cx="160" cy="160" r="150" fill="var(--soft)"/><g fill="none" stroke="var(--teal)" stroke-width="2" opacity=".3">'+[0,22.5,45,67.5].map(a=>`<rect x="100" y="100" width="120" height="120" transform="rotate(${a} 160 160)"/>`).join('')+'<circle cx="160" cy="160" r="60"/></g>';for(let a=0;a<360;a+=15){const[x,y]=xy(a,146),[u,v]=xy(a,a%90?136:128);h+=`<path d="M${x} ${y}L${u} ${v}" stroke="var(--mute)" stroke-width="2"/>`}
+ [['Sh',0],['Shq',90],['J',180],['Gʻ',270]].forEach(([l,a])=>{const[x,y]=xy(a,110);h+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">${l}</text>`});
+ if(!mk)h+=`<g transform="rotate(${q} 160 160)"><path d="M160 60L174 160H146Z" fill="var(--red)"/><path d="M146 160H174L160 232Z" fill="var(--teal)"/><rect x="145" y="28" width="30" height="30" fill="#14181a"/><path d="M145 38H175" stroke="#e8c56a" stroke-width="4"/></g>`;
+ if(s.alt>2){const[x,y]=xy(s.az,58);h+=`<circle cx="${x}" cy="${y}" r="11" fill="#f5a524" stroke="var(--bg)" stroke-width="3"/><text x="${x}" y="${y+27}" text-anchor="middle" font-size="13" fill="var(--ink)">quyosh</text>`}$('dial').innerHTML=`<g id="rose">${h}</g>`+(hd==null?'':'<path d="M160 22L148 0H172Z" fill="var(--red)"/>');turn()};
+let ac=null;const audio=()=>{if(!S.snd)return null;try{ac||=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}return ac};
+const tone=(f,at,len,v,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)};
+const MT=[['Marjon','#ff8a86','#c42847','#5e0c20',1500],['Feruza','#a5fff2','#1fb5b2','#06505a',1800],['Qahrabo','#ffe39a','#e08a1c','#6d3204',1250],['Yongʻoq','#d9a277','#80492a','#33180b',850],['Marvarid','#ffffff','#e6dccd','#8c7f72',2300],['Zumrad','#b6ffd0','#17a35c','#03472a',1650]];
+// Slide hiss, then two knocks as the bead lands against its neighbours.
+const click=()=>{if(!audio())return;const t=ac.currentTime,n=ac.sampleRate*.13|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(i/n*Math.PI);const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=3200;g.gain.value=.05;s.connect(q).connect(g).connect(ac.destination);s.start(t);const f=MT[S.mat][4]*(.97+Math.random()*.06);tone(f,.13,.06,.32,'triangle');tone(f*2.7,.13,.03,.13);tone(f*.9,.165,.045,.12,'triangle')};
+const bell=()=>{if(audio())[523,784,1047].forEach((f,i)=>tone(f,.18+i*.13,1.4,.13))};
+const cv=$('cv'),cx=cv.getContext('2d');let V=0,pos=0,vw=0,vh=0,pts=[],raf=0,tm=0,sp={};const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,RB=19;
+const sprite=(m,big)=>{const k=2*(devicePixelRatio||1),r=big?RB*1.32:RB,c=document.createElement('canvas');c.width=c.height=r*2.8*k;const x=c.getContext('2d');x.scale(k,k);x.translate(r*1.4,r*1.4);const disc=(R,f)=>{x.fillStyle=f;x.beginPath();x.arc(0,0,R,0,7);x.fill()},gr=(a,b,q,A,B,Q,st)=>{const g=x.createRadialGradient(a,b,q,A,B,Q);st.forEach(([o,l])=>g.addColorStop(o,l));return g};
+ x.shadowColor='#00141c90';x.shadowBlur=6*k;x.shadowOffsetY=4*k;disc(r,m[2]+'b0');x.shadowColor='transparent';x.globalCompositeOperation='source-over';
+ disc(r,gr(0,0,r*.35,0,0,r,[[0,m[2]+'00'],[.75,m[2]+'90'],[1,m[3]]]));disc(r,gr(r*.25,r*.5,0,r*.2,r*.4,r*.85,[[0,m[1]],[.45,m[1]+'70'],[1,m[1]+'00']]));
+ x.strokeStyle='#ffffffb0';x.lineWidth=1.3;x.beginPath();x.arc(0,0,r-1,.35,2.2);x.stroke();
+ x.fillStyle=(()=>{const g=x.createLinearGradient(0,-r*.9,0,0);g.addColorStop(0,'#fffffff0');g.addColorStop(1,'#ffffff08');return g})();x.beginPath();x.ellipse(0,-r*.45,r*.66,r*.42,0,0,7);x.fill();
+ if(big){x.strokeStyle='#ffe2a0';x.lineWidth=2;for(const a of[0,Math.PI/4]){x.save();x.rotate(a);x.strokeRect(-r*.42,-r*.42,r*.84,r*.84);x.restore()}}return{c,w:r*2.8}};
+let sag=0,vs=0,rip=[],dr=[];const calcPts=()=>{pts=[];let L=0,p=null;for(let i=0;i<=240;i++){const a=i/120-1,x=vw/2+a*(vw/2-28),y=vh-62-Math.pow(Math.abs(a),2.6)*(vh-10)+sag*(1-a*a);if(p)L+=Math.hypot(x-p[0],y-p[1]);p=[x,y,L];pts.push(p)}};
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const k=devicePixelRatio||1;vw=w;vh=h;cv.width=w*k;cv.height=h*k;cx.setTransform(k,0,0,k,0,0);calcPts();sp={a:sprite(MT[S.mat]),b:sprite(MT[S.mat],1)};paint()};
+const onLine=q=>{let lo=0,hi=240;if(q<=0||q>=pts[240][2])return null;while(hi-lo>1){const m=lo+hi>>1;pts[m][2]<q?lo=m:hi=m}const A=pts[lo],B=pts[hi],t=(q-A[2])/(B[2]-A[2]);return[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]};
+const tassel=(x,y)=>{const m=MT[S.mat];cx.save();cx.translate(x,y);cx.rotate(-vs*.0011);cx.strokeStyle='#ffe2a0';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(0,20);cx.lineTo(0,34);cx.stroke();cx.lineWidth=1.6;for(let i=-4;i<=4;i++){cx.strokeStyle=i%2?'#ffe2a0':m[1];cx.beginPath();cx.moveTo(i*.8,36);cx.quadraticCurveTo(i*2.4,48,i*1.9,66);cx.stroke()}cx.fillStyle='#ffe2a0';cx.beginPath();cx.ellipse(0,36,5.5,4.5,0,0,7);cx.fill();cx.restore()};
+const paint=()=>{if(!vw)return;cx.clearRect(0,0,vw,vh);const m=MT[S.mat],T=Z[S.z][1],R0=Math.min(vw*.27,vh*.27),cy=vh*.31;
+ cx.lineWidth=7;cx.lineCap='round';cx.strokeStyle='#ffffff26';cx.beginPath();cx.arc(vw/2,cy,R0,0,7);cx.stroke();if(S.zn){cx.strokeStyle=m[1];cx.beginPath();cx.arc(vw/2,cy,R0,-Math.PI/2,-Math.PI/2+Math.PI*2*S.zn/T);cx.stroke()}
+ rip.forEach(q=>{cx.globalAlpha=(1-q.t)*.7;cx.strokeStyle=m[1];cx.lineWidth=3*(1-q.t)+.5;cx.beginPath();cx.ellipse(q.x,q.y,20+q.t*q.r,(20+q.t*q.r)*.55,0,0,7);cx.stroke()});cx.globalAlpha=1;
+ cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.strokeStyle='#ffe2a0';cx.lineWidth=2.5;cx.stroke();const mid=pts[240][2]/2,G=Math.min(150,vw*.36),st=RB*2+1;
+ for(let k=Math.floor(pos)-18;k<pos+18;k++){const u=k-pos,mv=u<0&&u>-1,q=u>=0?mid+G/2+u*st:mv?mid+G/2+u*G:mid-G/2+(u+1)*st,p=onLine(q);if(!p)continue;const big=mod(k,T)===0,s=big?sp.b:sp.a,e=mv?Math.sin(-u*Math.PI)*.24:0;if(big)tassel(p[0],p[1]);cx.save();cx.translate(p[0],p[1]);cx.scale(1+e,1-e*.7);cx.drawImage(s.c,-s.w/2,-s.w/2,s.w,s.w);cx.restore()}
+ dr.forEach(q=>{cx.globalAlpha=Math.max(0,1-q.t);cx.fillStyle=q.c;cx.beginPath();cx.arc(q.x,q.y,q.r,0,7);cx.fill()});cx.globalAlpha=1};
+const step=t=>{const dt=Math.min(32,t-tm)/1e3;tm=t;const d=V-pos;pos=Math.abs(d)<.004?V:pos+d*(1-Math.exp(-dt*21));vs+=(-sag*260-vs*9)*dt;sag+=vs*dt;if(Math.abs(sag)<.15&&Math.abs(vs)<3)sag=vs=0;rip.forEach(q=>q.t+=dt*1.6);rip=rip.filter(q=>q.t<1);dr.forEach(q=>{q.t+=dt*.75;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=420*dt});dr=dr.filter(q=>q.t<1);calcPts();paint();raf=pos===V&&!sag&&!vs&&!rip.length&&!dr.length?0:requestAnimationFrame(step)};
+const go=n=>{V+=n;if(calm||document.hidden){pos=V;paint();return}vs+=130;const p=pts[n>0?100:140];if(p)rip.push({x:p[0],y:p[1],t:0,r:70});if(n>0&&S.zn===Z[S.z][1]){const m=MT[S.mat];for(let i=0;i<46;i++){const a=i/46*Math.PI*2,v=120+i*67%190;dr.push({x:vw/2,y:vh*.31,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,t:0,r:2+i%4*1.6,c:[m[1],'#fff','#ffe2a0'][i%3]})}}if(!raf){tm=performance.now();raf=requestAnimationFrame(step)}};
+const one=()=>{const T=Z[S.z][1];S.zn=S.zn>=T?1:S.zn+1;click();navigator.vibrate?.(S.zn===T?[40,60,90]:12);if(S.zn===T)bell();save();zk();go(1)};
+const jump=()=>{cancelAnimationFrame(raf);raf=0;sag=vs=0;rip=[];dr=[];calcPts();V=pos=S.zn;paint()};
+const mats=()=>{$('mats').innerHTML=MT.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===S.mat}" aria-label="${m[0]}" title="${m[0]}" style="background:radial-gradient(circle at 35% 30%,${m[1]},${m[2]} 50%,${m[3]})"></button>`).join('')};
+const snd=()=>{$('snd').textContent=S.snd?'Ovoz yoqilgan':'Ovoz oʻchirilgan';$('snd').setAttribute('aria-pressed',!!S.snd)};
+const zk=()=>{$('zikr').textContent=Z[S.z][0];$('n').textContent=S.zn;$('of').textContent='/ '+Z[S.z][1]};
+const cnt=(id,a,lab)=>{$(id).innerHTML=lab.map((l,i)=>l&&`<div class="row cnt"><span>${l}</span><div><button class="sq" data-i="${i}" data-v="-1" aria-label="${l} kamaytirish">−</button><output>${a[i]}</output><button class="sq" data-i="${i}" data-v="1" aria-label="${l} koʻpaytirish">+</button></div></div>`).join('')};
+let due=null;const hero=()=>{const now=local(),d=today();let t=times(d),i=t.findIndex(x=>x>now),x=t[i],y=times(add(d,-1))[5];if(i<0){i=0;x=times(add(d,1))[0]}
+ const s=Math.max(0,Math.round((x-now)/1e3));$('count').textContent=[s/3600,s/60%60,s%60].map(v=>p2(Math.floor(v))).join(':');$('next').textContent=i===1?`Quyosh chiqishigacha, soat ${hm(x)}`:`${P[i]}gacha, soat ${hm(x)}`;
+ if(due&&due[0]===S.city&&now>=due[1]&&now-due[1]<5e3&&ac)bell();due=[S.city,+x];
+ const id=key(d)+i+S.city+Math.floor(now/6e4);if(id===last)return;last=id;
+ const h=hijri(d);$('dates').textContent=long(d)+(h?` · ${h}`:'');
+ const day=now>=t[1]&&now<t[4],glow=(now>=t[0]&&now<t[1]+24e5)||(now>=t[4]-24e5&&now<t[5]);
+ const[a,b]=glow?['#36285c','#a8465a']:day?['#07606f','#1d8c98']:['#071a33','#1b5266'];document.documentElement.style.setProperty('--a',a);document.documentElement.style.setProperty('--b',b);
+ const f=day?(now-t[1])/(t[4]-t[1]):.8,X=430+f*340,Y=day?150-Math.sin(f*Math.PI)*100:50;$('sun').innerHTML=day?`<circle cx="${X}" cy="${Y}" r="44" fill="#fff3"/><circle cx="${X}" cy="${Y}" r="27" fill="#fff0b8"/>`:`<path d="M${X} ${Y-26}a26 26 0 1 0 22 40a21 21 0 1 1-22-40Z" fill="#fff3d0"/>`;
+ $('stars').style.display=day?'none':'';const kg=city()[3]===KG;$('tog').style.display=$('yurt').style.display=kg?'':'none';if(shownDay!==key(d)){if(key(view)===shownDay)view=d;shownDay=key(d)}list();if(!$('qibla').hidden)qibla()};
+const all=()=>{save();last='';hero();list();cal();qibla()};
+const T=[['bugun','Bugun','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['taqvim','Taqvim','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],['qibla','Qibla','<circle cx="12" cy="12" r="9"/><path d="M15 8l-2 5-4 3 2-5z"/>'],['tasbeh','Tasbeh','<circle cx="12" cy="10" r="7" stroke-dasharray="1 4" stroke-width="4"/><path d="M12 17v5"/>'],['sozlama','Sozlama','<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>']];
+$('nav').innerHTML='<i></i>'+T.map(([i,l,s])=>`<a href="#${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${l}</a>`).join('');
+const route=e=>{const h=T.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'bugun';T.forEach(([i],n)=>{$(i).hidden=i!==h;const a=$('nav').children[n+1];if(i===h)$('nav').firstChild.style.transform=`translateX(${n*100}%)`;i===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('hero').querySelector('svg').style.display=h==='bugun'?'':'none';$('hero').classList.toggle('sm',h!=='bugun');if(h==='qibla')qibla();if(e)scrollTo(0,0)};
+const opt=(a,v)=>a.map(([k,l])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${l}</option>`).join('');
+$('city').innerHTML=[...new Set(C.map(c=>c[4]))].map(g=>`<optgroup label="${g}">${opt(C.filter(c=>c[4]===g).map(c=>[c[0],c[0]]),S.city)}</optgroup>`).join('');$('zs').innerHTML=opt(Z.map((z,i)=>[i,`${z[0]}, ${z[1]} marta`]),S.z);
+$('opts').innerHTML=[['ang','Bomdod va xufton hisobi',[['auto','Hudud boʻyicha (tavsiya etiladi)'],['15,15','15° / 15°'],['18,17','Musulmon olami ligasi, 18° / 17°'],['18,18','Qorachi universiteti, 18° / 18°'],['19.5,17.5','Misr, 19.5° / 17.5°']]],['asr','Asr vaqti',[[2,'Hanafiy'],[1,'Shofeʼiy, Molikiy, Hanbaliy']]],['hij','Hijriy sanani surish',[[-1,'1 kun orqaga'],[0,'Surilmagan'],[1,'1 kun oldinga']]]].map(([k,l,o])=>`<label>${l}<select id="o-${k}">${opt(o,S[k])}</select></label>`).join('');
+$('opts').onchange=e=>{const k=e.target.id.slice(2);S[k]=k==='ang'?e.target.value:+e.target.value;all()};
+$('city').onchange=e=>{S.city=e.target.value;view=today();all()};
+const adj=()=>cnt('adj',S.adj,P),qz=()=>cnt('qz',S.qz,['Bomdod','','Peshin','Asr','Shom','Xufton']);
+$('adj').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.adj[b.dataset.i]+=+b.dataset.v;$('adj').querySelectorAll('output')[b.dataset.i].value=S.adj[b.dataset.i];all()};
+$('qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.qz[i]=Math.max(0,S.qz[i]+ +b.dataset.v);b.parentNode.querySelector('output').value=S.qz[i];save()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=key(view),i=+b.dataset.i,D=S.done[k]||[];S.done[k]=D.includes(i)?D.filter(x=>x!==i):[...D,i];save();list();$('list').querySelector(`[data-i="${i}"]`).focus()};
+$('prev').onclick=()=>{view=add(view,-1);list()};$('nxt').onclick=()=>{view=add(view,1);list()};
+const mv=n=>{mon=new Date(Date.UTC(mon.getUTCFullYear(),mon.getUTCMonth()+n,1));cal()};$('mp').onclick=()=>mv(-1);$('mn').onclick=()=>mv(1);
+$('zs').onchange=e=>{S.z=+e.target.value;S.zn=0;save();zk();jump()};let px=null,moved=false;const tp=$('tap');
+tp.onpointerdown=e=>{px=e.clientX;moved=false};tp.onpointermove=e=>{if(px==null||!(e.buttons||e.pointerType==='touch'))return;if(Math.abs(e.clientX-px)>44){px=e.clientX;moved=true;one()}};tp.onpointerup=tp.onpointercancel=()=>{px=null};tp.onclick=e=>{if(moved&&e.detail){moved=false;return}one()};
+$('undo').onclick=()=>{if(!S.zn)return;S.zn--;click();save();zk();go(-1)};$('zero').onclick=()=>{S.zn=0;save();zk();jump()};
+$('mats').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mat=+b.dataset.i;save();mats();size();click()};$('snd').onclick=()=>{S.snd=S.snd?0:1;save();snd();if(S.snd)click()};
+$('cbtn').onclick=compass;mats();snd();const ro=new ResizeObserver(size);ro.observe(cv);V=pos=S.zn;
+$('stars').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${i*263%1200}" cy="${i*71%300-160}" r="${1+i%3*.5}" opacity="${.4+i%4*.15}"/>`).join('');
+$('yurt').innerHTML='<use href="#yy" x="370"/><use href="#yy" x="830"/>'.replace(/^/,`<defs><g id="yy">${$('y1').innerHTML}</g></defs>`);
+$('arches').innerHTML=[260,320,380,820,880,940].map(x=>`<path d="M${x-19} 290V252Q${x-16} 236 ${x} 228Q${x+16} 236 ${x+19} 252V290Z" fill="#128793"/><path d="M${x-12} 290V256Q${x} 236 ${x+12} 256V290Z" fill="#0b3f4c"/>`).join('');
+mon=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth(),1));adj();qz();zk();all();route();addEventListener('hashchange',route);setInterval(hero,1000);
+window.namozTimes=(y,m,d)=>times(new Date(Date.UTC(y,m-1,d))).map(hm);
+}</script></body></html>
