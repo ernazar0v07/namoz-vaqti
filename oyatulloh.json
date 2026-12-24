@@ -1,28 +1,28 @@
 {
- "id": "namoz-yusuf",
- "name": "Namoz vaqti: Muhammad Yusuf",
+ "id": "namoz-oyatulloh",
+ "name": "Namoz vaqti: Oyatulloh",
  "short_name": "Namoz vaqti",
  "lang": "uz",
- "start_url": "./index.html",
+ "start_url": "./oyatulloh.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#07606f",
  "theme_color": "#07606f",
  "icons": [
   {
-   "src": "icon-yusuf-192.png",
+   "src": "logo-oyatulloh-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-yusuf-512.png",
+   "src": "logo-oyatulloh-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-yusuf-m512.png",
+   "src": "logo-oyatulloh-m512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
