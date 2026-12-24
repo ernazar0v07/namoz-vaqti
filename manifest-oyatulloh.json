@@ -1,0 +1,31 @@
+{
+ "id": "namoz-oyatulloh",
+ "name": "Namoz vaqti: Oyatulloh",
+ "short_name": "Namoz vaqti",
+ "lang": "uz",
+ "start_url": "./oyatulloh.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#07606f",
+ "theme_color": "#07606f",
+ "icons": [
+  {
+   "src": "icon-oyatulloh-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-oyatulloh-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-oyatulloh-m512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
