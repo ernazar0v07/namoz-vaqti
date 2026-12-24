@@ -1,0 +1,31 @@
+{
+ "id": "namoz-oysha",
+ "name": "Namoz vaqti: Oysha",
+ "short_name": "Namoz vaqti",
+ "lang": "uz",
+ "start_url": "./oysha.html",
+ "scope": "./oysha.html",
+ "display": "standalone",
+ "background_color": "#6d2a66",
+ "theme_color": "#6d2a66",
+ "icons": [
+  {
+   "src": "logo-oysha-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "logo-oysha-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "logo-oysha-m512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

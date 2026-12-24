@@ -4,7 +4,7 @@
  "short_name": "Namoz vaqti",
  "lang": "uz",
  "start_url": "./yusuf.html",
- "scope": "./",
+ "scope": "./yusuf.html",
  "display": "standalone",
  "background_color": "#07606f",
  "theme_color": "#07606f",
